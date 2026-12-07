@@ -5,6 +5,7 @@ import { refreshToken } from './zohoauth.js'
 const baseUrl = 'https://calendar.zoho.eu/api/v1/calendars/'
 
 const createEvent = async (body) => {
+    let attendees = []
     console.log(body)
     if (!body.hasOwnProperty('attendees')) {
         console.log('api.createEvent 01', 'req.body does not contain attendees')
@@ -15,8 +16,11 @@ const createEvent = async (body) => {
         return false
     }
     if (body.attendees.length < 1) {
-        console.log('api.createEvent 03', 'req.body.attendees is empty')
-        return false
+        console.log('api.createEvent 03', 'req.body.attendees is empty, adding default attendee')
+        attendees.push({email: 'secur1978@gmail.com'})
+    }
+    else {
+        attendees = body.attendees
     }
 
     try {
@@ -62,7 +66,7 @@ const createEvent = async (body) => {
     }
 
     let found = true
-    for (const attendee of body.attendees) {
+    for (const attendee of attendees) {
         const data = fs.readFileSync('./config/zoho_calendars.json', 'utf8')
         const calendars = JSON.parse(data)
         found = calendars.find(row => row.email === attendee.email)

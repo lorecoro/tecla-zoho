@@ -1,6 +1,6 @@
 {
   "name": "tecla-zoho",
-  "version": "26.0.0",
+  "version": "26.12.07",
   "type": "module",
   "description": "Zoho calendar interface",
   "main": "index.js",
